@@ -1,50 +1,5 @@
-// Add JavaScript functionality as we build
-
-// Define global booking overlay functions for accessibility throughout the code
-// let bookingOverlayElement = null; // Removed
-
-// function openBookingOverlay() { // Removed
-// if (!bookingOverlayElement) {
-// bookingOverlayElement = document.getElementById("booking-overlay");
-// if (!bookingOverlayElement) {
-// console.error("Booking overlay element not found");
-// return;
-// }
-// }
-//
-// bookingOverlayElement.classList.add("visible");
-// document.body.style.overflow = "hidden";
-//
-// // Initialize Cal.com inline embed
-// if (typeof Cal !== "undefined") {
-// Cal("inline", {
-// elementOrSelector: "#my-cal-inline",
-// calLink: "rick/get-rick-rolled", // Change this to your actual Cal.com link
-// config: {
-// theme: "light",
-// },
-// });
-// } else {
-// console.error("Cal.com script not loaded");
-// }
-// }
-
-// function closeBookingOverlay() { // Removed
-// if (!bookingOverlayElement) {
-// bookingOverlayElement = document.getElementById("booking-overlay");
-// }
-//
-// if (bookingOverlayElement) {
-// bookingOverlayElement.classList.remove("visible");
-// document.body.style.overflow = "";
-// }
-// }
-
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("BROT Auto Detailing site loaded.");
-
-  // Initialize booking overlay reference
-  // bookingOverlayElement = document.getElementById("booking-overlay"); // Removed
+  console.log("BOLT Auto Detailing site loaded.");
 
   // Setup booking buttons
   const bookNowButtons = document.querySelectorAll(".btn-primary, .cta-button, .btn-nav-book");
@@ -72,15 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Close overlay if clicking outside the form container
-  // if (bookingOverlayElement) { // Removed
-  // bookingOverlayElement.addEventListener("click", (event) => {
-  // if (event.target === bookingOverlayElement) {
-  // closeBookingOverlay();
-  // }
-  // });
-  // }
-
   // Initialize functions here
   setupVehicleToggle();
 
@@ -89,21 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Setup login button
   setupLoginButton();
-
-  // Setup Cal.com button (basic placeholder)
-  // const calComButton = document.getElementById("cal-com-button"); // Removed
-  // if (calComButton) { // Removed
-  // calComButton.addEventListener("click", () => { // Removed
-  // // Integrate with Cal.com API/widget here
-  // alert("Redirecting to Cal.com for booking and payment...");
-  // // Example: Collect form data and pass to Cal.com
-  // const formData = new FormData(document.getElementById("booking-form"));
-  // // Process formData and integrate...
-  // console.log("Booking details:", Object.fromEntries(formData.entries()));
-  // console.log("Total:", document.getElementById("estimated-total").textContent);
-  // // In a real scenario, you'd use the Cal.com API or embedded widget.
-  // }); // Removed
-  // } // Removed
 
   // --- Initialize Interactive Elements ---
   setupBeforeAfterSlider();
@@ -191,189 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle expandable content in About Us section
   setupReadMoreToggle(); // Initialize read more toggle functionality
-
-  // --- Booking Overlay Logic --- // Section can be removed or repurposed
-  // let currentStep = 1; // Removed
-
-  // function showStep(stepNumber) { // Removed
-  // document.querySelectorAll(".form-step").forEach((step) => {
-  // step.style.display = "none";
-  // });
-  // const nextStepElement = document.querySelector(`.form-step[data-step="${stepNumber}"]`);
-  // if (nextStepElement) {
-  // nextStepElement.style.display = "block";
-  // currentStep = stepNumber;
-  // if (stepNumber === 3) {
-  // populateBookingSummary(); // Populate summary when reaching step 3
-  // }
-  //
-  // // Update step indicator
-  // updateStepIndicator(stepNumber);
-  // }
-  // }
-
-  // function updateStepIndicator(currentStep) { // Removed
-  // // Update step indicator dots
-  // document.querySelectorAll(".step-dot").forEach((dot, index) => {
-  // const stepNum = index + 1;
-  // dot.classList.remove("active", "completed");
-  //
-  // if (stepNum === currentStep) {
-  // dot.classList.add("active");
-  // } else if (stepNum < currentStep) {
-  // dot.classList.add("completed");
-  // }
-  // });
-  // }
-
-  // function setupFormStepIndicator() { // Removed
-  // // Make step dots clickable if previous steps are completed
-  // document.querySelectorAll(".step-dot").forEach((dot) => {
-  // dot.addEventListener("click", function () {
-  // const clickedStep = parseInt(this.dataset.step);
-  //
-  // // Only allow clicking on completed steps or the next available step
-  // if (clickedStep <= currentStep) {
-  // showStep(clickedStep);
-  // }
-  // });
-  // });
-  // }
-
-  // function nextStep(current) { // Removed
-  // // Add validation logic here if needed
-  // showStep(current + 1);
-  // }
-
-  // function prevStep(current) { // Removed
-  // showStep(current - 1);
-  // }
-
-  // function populateBookingStep2() { // Removed
-  // const selectedVehicleType = document.querySelector('input[name="vehicle-type"]:checked').value;
-  // const vehicleTypeText = document.querySelector(`label input[value="${selectedVehicleType}"]`).parentElement.textContent.trim();
-  // document.getElementById("selected-vehicle-type").textContent = vehicleTypeText;
-  //
-  // // Populate Service Selection (using current prices)
-  // const serviceSelectionDiv = document.getElementById("service-selection");
-  // serviceSelectionDiv.innerHTML = "<h4>Select Base Service:</h4>"; // Clear previous
-  // Object.keys(prices[selectedVehicleType]).forEach((serviceKey) => {
-  // const price = prices[selectedVehicleType][serviceKey];
-  // const label = document.createElement("label");
-  // const input = document.createElement("input");
-  // input.type = "radio";
-  // input.name = "base-service";
-  // input.value = serviceKey;
-  // input.dataset.price = price;
-  // input.onchange = calculateTotal; // Recalculate total on change
-  // label.appendChild(input);
-  // label.appendChild(document.createTextNode(` ${serviceKey.charAt(0).toUpperCase() + serviceKey.slice(1)} Detail - $${price}`));
-  // serviceSelectionDiv.appendChild(label);
-  // });
-  //
-  // // Populate Addon Selection (using addons from main page)
-  // const addonSelectionDiv = document.getElementById("addon-selection");
-  // addonSelectionDiv.innerHTML = "<h4>Add-ons:</h4>"; // Clear previous
-  // document.querySelectorAll("#extra-services .addon-item").forEach((item) => {
-  // const originalInput = item.querySelector('input[type="checkbox"]');
-  // const labelText = item.querySelector("span").textContent;
-  // const smallText = item.querySelector("small")?.textContent;
-  //
-  // const label = document.createElement("label");
-  // const input = document.createElement("input");
-  // input.type = "checkbox";
-  // input.name = "addon";
-  // input.value = originalInput.dataset.addon;
-  // input.checked = originalInput.checked; // Reflect selection from main page
-  // input.onchange = calculateTotal; // Recalculate total on change
-  //
-  // // Handle pricing (simple fixed price or vehicle-dependent)
-  // if (originalInput.dataset.price) {
-  // input.dataset.price = originalInput.dataset.price;
-  // } else if (originalInput.dataset.priceSedan && originalInput.dataset.priceLarge) {
-  // // Choose price based on selected vehicle type
-  // if (selectedVehicleType === "sedan") {
-  // input.dataset.price = originalInput.dataset.priceSedan;
-  // } else {
-  // // Assume large/oversized use the larger price for simplicity
-  // input.dataset.price = originalInput.dataset.priceLarge;
-  // }
-  // } // Add logic for quote-based addons if needed (maybe just display text)
-  //
-  // label.appendChild(input);
-  // label.appendChild(document.createTextNode(` ${labelText}`));
-  // if (input.dataset.price) {
-  // label.appendChild(document.createTextNode(` (+$${input.dataset.price})`));
-  // }
-  // if (smallText) {
-  // const smallEl = document.createElement("small");
-  // smallEl.textContent = ` (${smallText})`;
-  // smallEl.style.marginLeft = "5px";
-  // label.appendChild(smallEl);
-  // }
-  // addonSelectionDiv.appendChild(label);
-  // });
-  //
-  // calculateTotal(); // Initial calculation
-  // }
-
-  // function calculateTotal() { // Removed
-  // let total = 0;
-  // const selectedBaseService = document.querySelector('input[name="base-service"]:checked');
-  // const selectedAddons = document.querySelectorAll('#addon-selection input[name="addon"]:checked');
-  //
-  // if (selectedBaseService && selectedBaseService.dataset.price) {
-  // total += parseFloat(selectedBaseService.dataset.price);
-  // }
-  //
-  // selectedAddons.forEach((addon) => {
-  // if (addon.dataset.price) {
-  // total += parseFloat(addon.dataset.price);
-  // }
-  // });
-  //
-  // document.getElementById("estimated-total").textContent = `$${total.toFixed(2)}`;
-  // }
-
-  // function populateBookingSummary() { // Removed
-  // const summaryDiv = document.getElementById("booking-summary");
-  // const formData = new FormData(document.getElementById("booking-form"));
-  // const selectedVehicleType = document.getElementById("selected-vehicle-type").textContent;
-  // const selectedBaseService = document.querySelector('input[name="base-service"]:checked');
-  // const selectedAddons = document.querySelectorAll('#addon-selection input[name="addon"]:checked');
-  // const total = document.getElementById("estimated-total").textContent;
-  //
-  // let summaryHTML = `
-  // <p><strong>Name:</strong> ${formData.get("full-name")}</p>
-  // <p><strong>Email:</strong> ${formData.get("email")}</p>
-  // <p><strong>Phone:</strong> ${formData.get("phone")}</p>
-  // <p><strong>Address:</strong> ${formData.get("address")}</p>
-  // <p><strong>Vehicle:</strong> ${formData.get("vehicle")}</p>
-  // <p><strong>Notes:</strong> ${formData.get("notes") || "N/A"}</p>
-  // <hr>
-  // <p><strong>Vehicle Type:</strong> ${selectedVehicleType}</p>
-  // `;
-  //
-  // if (selectedBaseService) {
-  // const serviceName = selectedBaseService.value.charAt(0).toUpperCase() + selectedBaseService.value.slice(1);
-  // summaryHTML += `<p><strong>Base Service:</strong> ${serviceName} Detail ($${selectedBaseService.dataset.price})</p>`;
-  // }
-  //
-  // if (selectedAddons.length > 0) {
-  // summaryHTML += `<p><strong>Add-ons:</strong></p><ul>`;
-  // selectedAddons.forEach((addon) => {
-  // const addonLabel = addon.parentElement.textContent.split("(+$")[0].trim();
-  // const priceText = addon.dataset.price ? ` ($+${addon.dataset.price})` : "";
-  // summaryHTML += `<li>${addonLabel}${priceText}</li>`;
-  // });
-  // summaryHTML += `</ul>`;
-  // }
-  //
-  // summaryHTML += `<hr><p><strong>Estimated Total:</strong> ${total}</p>`;
-  // summaryHTML += `<p><strong>Deposit Due:</strong> $20</p>`;
-  //
-  // summaryDiv.innerHTML = summaryHTML;
-  // }
 
   // --- Before/After Slider Logic ---
   function setupBeforeAfterSlider() {
@@ -564,12 +312,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // console.log("CTA button event listener in setupCTAButtons is now managed by general handler.");
     }
   }
-
-  // --- Testimonial Carousel Logic (Placeholder) ---
-  // function setupTestimonialCarousel() {
-  //     // Implementation using a library (like Swiper.js) or custom JS
-  //     console.log('Setup testimonial carousel...');
-  // }
 
   // --- View Counter Animation ---
   function setupViewCounter() {
